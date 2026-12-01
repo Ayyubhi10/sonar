@@ -1,9 +1,10 @@
 package com.calculator;
 
-public class Calculator {
-
+public class Calculator {  
+	int i,j,k,l,a,q,w,e,r;
     public int add(int a, int b) {
         return a + b;
+        
     }
 
     public int subtract(int a, int b) {
@@ -20,7 +21,7 @@ public class Calculator {
         }
         return (double) a / b;
     }
-
+    
     public static void main(String[] args) {
         Calculator calculator = new Calculator();
 
