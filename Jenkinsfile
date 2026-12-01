@@ -9,60 +9,49 @@ pipeline {
 
     stages {
 
-        // Stage 1: Checkout source code from GitHub
-        stage('SCM Synchronization') {
+        stage('Git Checkout') {
             steps {
-                echo 'Fetching source code from GitHub'
+                echo 'Fetching code from GitHub'
                 checkout scm
             }
         }
 
-        // Stage 2: Validate Maven project
-        stage('Static Verification') {
+        stage('Maven Validation') {
             steps {
-                echo 'Validating Maven project'
                 bat 'mvn validate'
             }
         }
 
-        // Stage 3: Compile and execute JUnit tests
-        stage('Compilation & Automated Testing') {
+        stage('Build and Test') {
             steps {
-                echo 'Compiling and executing JUnit tests'
                 bat 'mvn clean package'
             }
             post {
                 always {
-                    junit testResults: '**/target/surefire-reports/*.xml',
-                          allowEmptyResults: true
+                    junit allowEmptyResults: true,
+                          testResults: '**/target/surefire-reports/*.xml'
                 }
             }
         }
 
-        // Stage 4: SonarQube code quality analysis
         stage('SonarQube Analysis') {
             steps {
-                echo 'Starting SonarQube analysis'
+                echo 'Running SonarQube Analysis'
 
                 withSonarQubeEnv('SonarQube-Local') {
-                    bat 'mvn sonar:sonar'
+                    bat 'mvn sonar:sonar -Dsonar.projectKey=Jenkins-Calculator'
                 }
             }
         }
     }
 
-    // Final pipeline status
     post {
         success {
-            echo 'SUCCESS: Build, testing and SonarQube analysis completed!'
+            echo 'Build and SonarQube Analysis Successful!'
         }
 
         failure {
-            echo 'FAILURE: Pipeline failed. Check Console Output.'
-        }
-
-        always {
-            echo 'Jenkins pipeline execution completed.'
+            echo 'Build Failed. Check Console Output.'
         }
     }
 }
