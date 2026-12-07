@@ -1,5 +1,10 @@
+
 pipeline {
     agent any
+
+    tools {
+        maven 'Maven'
+    }
 
     environment {
         DOCKER_IMAGE = 'ayyubhi/jenkins-java-app'
@@ -17,6 +22,7 @@ pipeline {
 
         stage('Build Application') {
             steps {
+                bat 'mvn -version'
                 bat 'mvn clean package'
             }
         }
